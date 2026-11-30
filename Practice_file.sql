@@ -107,3 +107,18 @@ select sum(salary) as total_salary,
     max(hire_date) as old_employee
 from employees;
 
+
+select sum(salary) as total_salary,
+	avg(salary) as avg_salary,
+    count(*) as no_of_employees,
+    min(hire_date) as New_joinned,
+    max(hire_date) as old_employee
+from employees
+where department_id is not null
+group by department_id;
+
+select department_id,count(*) as no_of_employees
+from employees
+where department_id is not null
+group by department_id
+having no_of_employees >= 4;
