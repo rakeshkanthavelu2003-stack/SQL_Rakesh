@@ -122,3 +122,11 @@ from employees
 where department_id is not null
 group by department_id
 having no_of_employees >= 4;
+
+use hr;
+
+select first_name,department_id,salary,percent_rank() over (order by salary) as percentile_rank,cume_dist() over (order by salary) as cummulative_dis
+from employees;
+
+select first_name,department_id,salary,Ntile(6) over (order by salary desc) as salary_ntile
+from employees;
